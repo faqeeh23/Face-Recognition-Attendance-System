@@ -481,11 +481,15 @@
     .panel, .student-card {
         position: static;
     }
+    .right-column, .instruction-card {
+        grid-column: auto;
+    }
 }
 
 @media (max-width: 720px) {
     .observer-wrap {
         padding: 12px;
+        margin-top: 10px;
     }
     .observer-topbar {
         flex-direction: column;

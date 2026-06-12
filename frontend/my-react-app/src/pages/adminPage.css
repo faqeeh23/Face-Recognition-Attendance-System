@@ -130,13 +130,39 @@ body {
 /* Sidebar */
 .user-information {
   grid-area: user-info;
+  background: var(--card);
+  border: 1px solid rgba(80, 95, 109, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
+.admin-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
+}
 
 .user-information h2 {
   font-size: 20px;
   margin: 6px 0;
   font-weight: 700;
+}
+
+.user-information h3 {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 10px;
+  font-weight: 500;
+  word-break: break-all;
 }
 
 
@@ -564,7 +590,6 @@ tbody tr:hover {
 @media (max-width: 1100px) {
   .admin-page2 {
     grid-template-areas:
-      "btn-box"
       "user-info"
       "kdi-grid"
       "exam-filter"
@@ -578,23 +603,74 @@ tbody tr:hover {
   }
 
   table {
-    min-width: 900px;
+    min-width: 800px;
   }
 }
 
-@media (max-width: 720px) {
-  .btn-box {
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 20px 0;
+  }
+
+  .admin-page2 {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .kdi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  }
+
+  .kdi-card {
+    padding: 12px;
+  }
+
+  .kdi-grid p {
+    font-size: 16px;
+  }
+
+  .exam-filter .controls {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
-  .btn-box .dashboard-title {
-    margin-bottom: 8px;
-    text-align: center;
+  .exam-filter .quick {
+    width: 100%;
+    justify-content: stretch;
   }
 
-  .btn-box .btns {
+  .exam-filter .quick button {
+    flex: 1;
     justify-content: center;
+  }
+
+  .user-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .user-actions a,
+  .user-actions button {
+    flex: 1;
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kdi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .user-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .user-actions a,
+  .user-actions button {
+    width: 100%;
   }
 }
 

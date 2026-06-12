@@ -253,6 +253,7 @@
 @media (max-width: 900px) {
   .student-page-layout {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
   .student-sidebar {
     order: 2;
@@ -262,5 +263,20 @@
   }
   .faceid-frame {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .student-page {
+    padding: 12px 8px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .faceid-instructions {
+    white-space: normal;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12px;
   }
 }
