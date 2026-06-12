@@ -1,0 +1,113 @@
+.view-students-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  font-family: "Tajawal", system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.view-students-hero {
+  background: linear-gradient(120deg, #1e293b, #334155);
+  color: #fff;
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+.view-students-hero h1 {
+  margin: 4px 0;
+  font-size: 30px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+.muted {
+  color: #6b7280;
+}
+.muted.centered {
+  text-align: center;
+}
+
+.filters-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.filter-field {
+  display: grid;
+  gap: 8px;
+}
+.filter-field label {
+  font-weight: 600;
+  color: #1f2937;
+}
+.filter-field select {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #d8dfee;
+  background: #f8fafc;
+  font-size: 15px;
+}
+.filter-field select:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  background: #fff;
+}
+
+.students-table-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+th, td {
+  padding: 12px 14px;
+  text-align: start;
+}
+th {
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+tbody td {
+  color: #1f2937;
+}
+.status-text {
+  color: #b91c1c;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .view-students-page {
+    padding: 16px;
+  }
+  .students-table-card {
+    padding: 14px;
+  }
+}

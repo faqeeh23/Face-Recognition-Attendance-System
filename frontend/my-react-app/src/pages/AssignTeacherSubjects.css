@@ -1,0 +1,164 @@
+.assign-teacher-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  padding: 32px 20px 48px;
+  display: grid;
+  gap: 9px;
+  font-family: "Tajawal", system-ui, sans-serif;
+  color: #0f172a;
+  margin-top: 60px;
+}
+
+.assign-teacher-header {
+  background: linear-gradient(135deg, #666b75, #42444b);
+  color: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  height: 200px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+
+.assign-teacher-header h1 {
+  margin: 4px 0;
+}
+
+.assign-teacher-header .search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+}
+
+.assign-teacher-header .search-box input {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+}
+
+.assign-teacher-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.assign-teacher-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-group select,
+.subjects-picker input[type="search"] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #d7deed;
+  background: #f8faff;
+}
+
+.teacher-details {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.subjects-picker {
+  display: grid;
+  gap: 12px;
+}
+
+.subjects-list {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 12px;
+  background: #fdfdff;
+}
+
+.subject-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.subject-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.subject-item input {
+  width: 18px;
+  height: 18px;
+}
+
+.subjects-picker .picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(120deg, #6366f1, #0ea5e9);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status.ok {
+  color: #0f9d58;
+}
+
+.status.error {
+  color: #dc2626;
+}
+
+.muted.centered {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .assign-teacher-card {
+    padding: 20px;
+  }
+
+  .subjects-picker .picker-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .assign-teacher-header {
+    flex-direction: column;
+  }
+}

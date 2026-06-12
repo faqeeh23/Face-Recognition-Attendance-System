@@ -1,0 +1,81 @@
+.profile-change {
+  min-height: 90vh;
+  display: grid;
+  place-items: center;
+  background: #f5f7fb;
+  padding: 20px;
+}
+
+.profile-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 28px 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.profile-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.profile-card p {
+  margin: 6px 0 14px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.profile-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.profile-card input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.profile-card input:focus {
+  outline: none;
+  border-color: #505f6d;
+  box-shadow: 0 0 0 3px rgba(80,95,109,0.15);
+}
+
+.profile-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #505f6d;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.profile-card button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.status-msg {
+  font-size: 13px;
+  color: #0f172a;
+  margin-top: 8px;
+}

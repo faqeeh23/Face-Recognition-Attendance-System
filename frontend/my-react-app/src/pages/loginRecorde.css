@@ -1,0 +1,62 @@
+.login-records {
+  direction: rtl;
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 16px;
+  color: #0f172a;
+}
+
+.login-records h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.login-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.login-table th {
+  text-align: right;
+  background-color: #4d4d4d;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 14px;
+}
+
+.login-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.login-table tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.login-table tr:hover {
+  background-color: #f3f4f6;
+}
+
+.login-table td[title] {
+  cursor: help;
+}
+
+/* empty state */
+.no-data {
+  text-align: center;
+  padding: 14px;
+  color: #6b7280;
+  font-weight: 600;
+}

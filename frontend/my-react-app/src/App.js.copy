@@ -1,0 +1,79 @@
+﻿// src/App.js
+import React, { useEffect, useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import LoginPage from "./pages/loginPage";
+import ObserverPage from "./pages/observerPage";
+import LoginRecorde from "./pages/loginRecorde";
+import AdminPage from "./pages/adminPage";
+import AddObserver from "./pages/AddObserver";
+import ExamRecords from "./pages/ExamRecords";
+import AddSession from "./pages/AddSession";
+import TeacherPage from "./pages/TeacherPage";
+import AttendancePage from "./pages/AttendancePage";
+import AttendanceSummary from "./pages/AttendanceSummary";
+import AddStudent from "./pages/AddStudent";
+import ViewStudents from "./pages/ViewStudents";
+import AddSubject from "./pages/AddSubject";
+import ViewSubjects from "./pages/ViewSubjects";
+import StudentsRecord from "./pages/studentsRecord";
+import AddExamSession from "./pages/AddExamSession";
+import UserDetailes from "./pages/UserDetailes";
+import NavBar from "./pages/NavBar";
+import "@fontsource/noto-kufi-arabic";
+
+function RequireAuth({ children }) {
+  const hasUser = !!localStorage.getItem("currentUser");
+  return hasUser ? children : <Navigate to="/" replace />;
+}
+
+export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("currentUser"));
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === "currentUser") setIsLoggedIn(!!e.newValue);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const handleLoggedIn = () => setIsLoggedIn(true);
+  const handleLogout = () => {
+    localStorage.removeItem("currentUser");
+    setIsLoggedIn(false);
+  };
+
+  return (
+    <>
+      {isLoggedIn && <NavBar onLogout={handleLogout} />}
+
+      <Routes>
+        <Route path="/" element={<LoginPage setIsLoggedIn={handleLoggedIn} />} />
+
+        <Route path="/admin" element={<RequireAuth><AdminPage /></RequireAuth>} />
+        <Route path="/observer" element={<RequireAuth><ObserverPage /></RequireAuth>} />
+        <Route path="/teacher" element={<RequireAuth><TeacherPage /></RequireAuth>} />
+
+        <Route path="/AddObserver" element={<RequireAuth><AddObserver /></RequireAuth>} />
+        <Route path="/addSession" element={<RequireAuth><AddSession /></RequireAuth>} />
+        <Route path="/examRecords" element={<RequireAuth><ExamRecords /></RequireAuth>} />
+        <Route path="/loginRecorde" element={<RequireAuth><LoginRecorde /></RequireAuth>} />
+
+        <Route path="/attendance" element={<RequireAuth><AttendancePage /></RequireAuth>} />
+        {/* âœ… Ù…Ù„Ø®Øµ Ø§Ù„Ø­Ø¶ÙˆØ± ÙŠØ£Ø®Ø° Ù…Ø¹Ø±Ù Ø§Ù„Ø¬Ù„Ø³Ø© */}
+        <Route path="/attendanceSummary/:id" element={<RequireAuth><AttendanceSummary /></RequireAuth>} />
+
+        <Route path="/addStudent" element={<RequireAuth><AddStudent /></RequireAuth>} />
+        <Route path="/viewStudents" element={<RequireAuth><ViewStudents /></RequireAuth>} />
+        <Route path="/addSubject" element={<RequireAuth><AddSubject /></RequireAuth>} />
+        <Route path="/viewSubjects" element={<RequireAuth><ViewSubjects /></RequireAuth>} />
+        <Route path="/studentsRecord" element={<RequireAuth><StudentsRecord /></RequireAuth>} />
+        <Route path="/addExamSession" element={<RequireAuth><AddExamSession /></RequireAuth>} />
+        <Route path="/userDetailes" element={<RequireAuth><UserDetailes /></RequireAuth>} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  );
+}

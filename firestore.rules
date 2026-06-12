@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function userUid() { return request.auth.uid; }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(userUid())).data.position;
+    }
+    function hasRole(r) {
+      return isSignedIn() && (userRole() == r || userRole() == tolower(r));
+    }
+
+    // Users: self and admins can read; only admin writes
+    match /users/{uid} {
+      allow read: if isSignedIn() && (uid == userUid() || hasRole("admin"));
+      allow create, update, delete: if hasRole("admin");
+    }
+
+    // Subjects: teacher/admin manage; all signed-in can read
+    match /subjects/{doc} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if hasRole("teacher") || hasRole("admin");
+    }
+
+    // Students: teacher/admin manage; all signed-in can read
+    match /students/{doc} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if hasRole("teacher") || hasRole("admin");
+    }
+
+    // Attendance sessions: teacher/admin write; all signed-in read
+    match /attendance_sessions/{doc} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if hasRole("teacher") || hasRole("admin");
+    }
+
+    // Attendance records: teacher/admin write; all signed-in read
+    match /attendance_records/{doc} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if hasRole("teacher") || hasRole("admin");
+    }
+
+    // Login events: admin read; all signed-in can create; immutable
+    match /login_events/{doc} {
+      allow read: if hasRole("admin");
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}
+

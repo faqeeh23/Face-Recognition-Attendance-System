@@ -1,0 +1,131 @@
+.add-section-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  font-family: "Tajawal", system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.add-section-card {
+  background: #fff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 680px;
+  padding: 28px;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+}
+.add-section-card header h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+.add-section-card header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.add-section-form {
+  margin-top: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.field select,
+.field input {
+  border-radius: 14px;
+  border: 1px solid #d8dfee;
+  padding: 12px 14px;
+  background: #f8fafc;
+  font-size: 15px;
+}
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  background: #fff;
+}
+
+.subject-info {
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+}
+.subject-info .label {
+  color: #64748b;
+  font-weight: 600;
+  margin-inline-end: 6px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip.muted {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.add-section-form button {
+  border: none;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #0ea5e9, #6366f1);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 20px 35px rgba(14, 165, 233, 0.35);
+}
+.add-section-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.status {
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.status.ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #34d399;
+}
+.status.warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.status.err {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecdd3;
+}
+
+@media (max-width: 640px) {
+  .add-section-card {
+    padding: 20px;
+  }
+}

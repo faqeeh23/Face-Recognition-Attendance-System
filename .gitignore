@@ -1,0 +1,22 @@
+node_modules
+.env
+.env.*
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# App specific
+backend/verification_faces/
+backend/verification_attempts/
+backend/known_faces/
+backend/debug_inputs/
+*.json
+!package.json
+!package-lock.json
+!cors.json

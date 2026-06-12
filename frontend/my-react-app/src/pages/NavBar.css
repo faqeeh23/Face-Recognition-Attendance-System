@@ -1,0 +1,150 @@
+.nav-bar {
+  direction: rtl;
+  background-color: #505f6d;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.websit-name-logo {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+.time {
+  display: flex;
+  gap: 7px;
+  font-size: 12px;
+}
+.nav-user-info {
+  font-size: 9px;
+}
+.nav-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0px;
+}
+
+.nav-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.uni-main {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-left button {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.nav-left button.logout {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.nav-left button.logout:hover {
+  background-color: #b02a37;
+  border-color: #b02a37;
+  color: #fff;
+}
+
+.admin-strip {
+  direction: rtl;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #505f6d;
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  margin: 0;
+  position: fixed; 
+  top: 120px;
+  width: 100%;   
+  z-index: 2000;
+}
+
+
+.admin-strip a {
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-strip a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.nav-left button:not(.logout):hover {
+  background-color: #fff;
+  color: #505f6d;
+  border-color: #fff;
+}
+
+@media (max-width: 768px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .uni-main {
+    white-space: normal;
+  }
+  .nav-left {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-left button {
+    width: 100%;
+    justify-content: center;
+  }
+}

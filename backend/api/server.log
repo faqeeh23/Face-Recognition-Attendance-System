@@ -1,0 +1,4 @@
+[Thu Dec 11 18:30:51 2025] PHP 8.3.28 Development Server (http://127.0.0.1:3002) started
+[Thu Dec 11 18:30:55 2025] 127.0.0.1:63635 Accepted
+[Thu Dec 11 18:30:56 2025] [31m127.0.0.1:63635 [500]: POST /api/admin/create-user[0m
+[Thu Dec 11 18:30:56 2025] 127.0.0.1:63635 Closing

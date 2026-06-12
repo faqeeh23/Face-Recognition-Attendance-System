@@ -1,0 +1,199 @@
+.summary-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  justify-content: center;
+  text-align: center
+}
+.summary-page .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  margin: 10px;
+}
+.summary-page .card .stats {
+  display: flex;
+
+  flex-direction: row;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.summary-page .card .actions-csv  {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+
+}
+
+.summary-page .card .actions-csv  button {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: rgb(88, 237, 88);
+}
+.summary-page .card .actions-csv  button:hover {
+  background-color: rgb(53, 136, 53);
+  color: rgb(255, 255, 255);
+}
+
+.actions-tch {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+
+}
+.actions-tch a {
+  text-decoration: none;
+}
+.actions-tch .btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: rgb(52, 54, 52);
+  color: white;
+}
+
+/* ----- Enhancements for Attendance Summary page ----- */
+/* RTL direction and spacing without overriding base layout */
+.summary-page {
+  direction: rtl;
+  gap: 16px;
+}
+
+/* Card look and feel */
+.summary-page .card {
+  max-width: 980px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7eaee;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-page .card h2 {
+  margin: 0 0 8px;
+}
+
+.summary-page .card .meta {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Stats grid */
+.summary-page .card .stats {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.summary-page .card .stats .stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+  padding: 12px 14px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.summary-page .card .stats .stat span { color: #555; font-size: 13px; }
+.summary-page .card .stats .stat b { font-size: 20px; }
+
+/* CSV actions */
+.summary-page .card .actions-csv {
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Keep existing green style for primary */
+.summary-page .card .actions-csv .btn {
+  border: 1px solid #47b947;
+  border-radius: 8px;
+  background-color: rgb(88, 237, 88);
+  color: #0f3d0f;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.summary-page .card .actions-csv .btn:hover {
+  background-color: rgb(53, 136, 53);
+  color: #ffffff;
+}
+
+.summary-page .card .actions-csv .btn.ghost {
+  background: #ffffff;
+  color: #2d2f2d;
+  border-color: #bbb;
+}
+
+.summary-page .card .actions-csv .btn.ghost:hover {
+  background: #f6f6f6;
+  color: #111;
+}
+
+/* Results table */
+.table-wrap {
+  overflow: auto;
+  margin-top: 8px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.table-wrap thead th {
+  background: #f5f7f8;
+  color: #333;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.table-wrap tbody td {
+  padding: 10px 12px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.table-wrap tbody td.ok { color: #147a00; font-weight: 600; }
+.table-wrap tbody td.no { color: #b00020; font-weight: 600; }
+
+.table-wrap tbody .no-data {
+  color: #666;
+}
+
+/* Teacher actions row */
+.actions-tch {
+  justify-content: center;
+  gap: 12px;
+}
+
+.actions-tch .btn {
+  border: 1px solid #2d2f2d;
+  border-radius: 8px;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.actions-tch .btn:hover {
+  background-color: #1f211f;
+}
+
+.actions-tch .btn.ghost {
+  background: #ffffff;
+  color: #2d2f2d;
+  border-color: #bbb;
+}
+
+.actions-tch .btn.ghost:hover {
+  background: #f6f6f6;
+}
