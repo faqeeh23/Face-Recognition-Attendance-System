@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from face_detect import detect_faces_with_guidance
+from backend.face_detect import detect_faces_with_guidance
 
 app = FastAPI()
 
@@ -46,7 +46,7 @@ def _load_model_service():
     if _model_service or _model_error:
         return _model_service
     try:
-        import model_service as ms
+        from backend import model_service as ms
 
         _model_service = ms
     except Exception as exc:  # pragma: no cover - runtime safeguard
